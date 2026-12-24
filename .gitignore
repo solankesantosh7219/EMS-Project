@@ -1,0 +1,12 @@
+.idea/
+*.iml
+backend/target/
+frontend/node_modules/
+frontend/dist/
+.env
+.env.*
+*.log
+backend/hrmcustomvalidation/
+backend/EMS-Project/
+backend/.idea/
+backend/target/
