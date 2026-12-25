@@ -26,9 +26,13 @@ pipeline {
             }
         }
 
-        stage('Build Docker Images') {
+        stage('Test Docker Connection') {
             steps {
-                bat 'docker compose build'
+                bat '''
+                    set "DOCKER_HOST=npipe:////./pipe/dockerDesktopLinuxEngine"
+                    "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" version
+                    "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" info
+                '''
             }
         }
     }
