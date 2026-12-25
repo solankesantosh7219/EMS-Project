@@ -26,12 +26,14 @@ pipeline {
             }
         }
 
-        stage('Test Docker Connection') {
+        stage('Build Docker Images') {
             steps {
                 bat '''
                     set "DOCKER_HOST=npipe:////./pipe/dockerDesktopLinuxEngine"
-                    "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" version
-                    "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" info
+
+                    "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" compose version
+
+                    "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" compose build
                 '''
             }
         }
