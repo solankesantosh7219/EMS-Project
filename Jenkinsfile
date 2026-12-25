@@ -38,6 +38,14 @@ stage('Build Docker Images') {
         '''
     }
 }
+ stage('Deploy') {
+            steps {
+                bat '''
+                    set "DOCKER_HOST=npipe:////./pipe/dockerDesktopLinuxEngine"
+                    "C:\\Users\\ADMIN\\.docker\\cli-plugins\\docker-compose.exe" up -d
+                '''
+            }
+        }
 
     }
 }
