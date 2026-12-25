@@ -13,7 +13,8 @@ pipeline {
         stage('Build Backend') {
             steps {
                 dir('backend') {
-                    bat 'mvnw.cmd clean package -DskipTests'                }
+                    bat 'mvnw.cmd clean package -DskipTests'
+                }
             }
         }
 
@@ -26,26 +27,22 @@ pipeline {
             }
         }
 
-
-stage('Build Docker Images') {
-    steps {
-        bat '''
-            set "DOCKER_HOST=npipe:////./pipe/dockerDesktopLinuxEngine"
-
-            "C:\\Users\\ADMIN\\.docker\\cli-plugins\\docker-compose.exe" version
-
-            "C:\\Users\\ADMIN\\.docker\\cli-plugins\\docker-compose.exe" build
-        '''
-    }
-}
- stage('Deploy') {
+        stage('Build Docker Images') {
             steps {
                 bat '''
                     set "DOCKER_HOST=npipe:////./pipe/dockerDesktopLinuxEngine"
-                    "C:\\Users\\ADMIN\\.docker\\cli-plugins\\docker-compose.exe" up -d
+                    "C:\\Users\\ADMIN\\.docker\\cli-plugins\\docker-compose.exe" -p ems-project build
                 '''
             }
         }
 
+        stage('Deploy') {
+            steps {
+                bat '''
+                    set "DOCKER_HOST=npipe:////./pipe/dockerDesktopLinuxEngine"
+                    "C:\\Users\\ADMIN\\.docker\\cli-plugins\\docker-compose.exe" -p ems-project up -d
+                '''
+            }
+        }
     }
 }
