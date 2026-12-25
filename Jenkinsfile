@@ -26,17 +26,18 @@ pipeline {
             }
         }
 
-        stage('Build Docker Images') {
-            steps {
-                bat '''
-                    set "DOCKER_HOST=npipe:////./pipe/dockerDesktopLinuxEngine"
-                    set "DOCKER_CLI_PLUGIN_EXTRA_DIRS=C:\\Users\\ADMIN\\.docker\\cli-plugins"
 
-                    "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" compose version
+stage('Build Docker Images') {
+    steps {
+        bat '''
+            set "DOCKER_HOST=npipe:////./pipe/dockerDesktopLinuxEngine"
 
-                    "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" compose build
-                '''
-            }
-        }
+            "C:\\Users\\ADMIN\\.docker\\cli-plugins\\docker-compose.exe" version
+
+            "C:\\Users\\ADMIN\\.docker\\cli-plugins\\docker-compose.exe" build
+        '''
+    }
+}
+
     }
 }
